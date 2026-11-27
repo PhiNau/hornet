@@ -1,0 +1,61 @@
+# =====================================================================
+#  Zentrale Konfiguration: Welche Insekten soll das System erkennen?
+# =====================================================================
+#
+#  Diese Datei wird von ALLEN Schritten gelesen (Bilder laden, Labeln,
+#  Training, Kompilieren, Erkennung auf dem Pi).
+#  -> Wenn ihr hier etwas ändert, müsst ihr ab Schritt 2 neu beginnen!
+#
+#  Reihenfolge = Klassennummer im YOLO-Format (0, 1, 2, ...).
+#  Die Reihenfolge darf sich nach dem Labeln NICHT mehr ändern.
+#
+#  name           : kurzer Name ohne Leerzeichen/Umlaute (für Dateien & Labels)
+#  anzeige        : schöner Name für Bildschirm und Protokoll
+#  wissenschaft   : wissenschaftlicher Name (für die Bildsuche auf iNaturalist/GBIF)
+#  max_bilder     : wie viele Bilder Schritt 1 höchstens herunterlädt
+#  alarm          : true = bei Erkennung Foto speichern und Alarm auslösen
+
+klassen:
+  - name: asiatische_hornisse
+    anzeige: "Asiatische Hornisse"
+    wissenschaft: "Vespa velutina"
+    max_bilder: 800
+    alarm: true
+
+  - name: europaeische_hornisse
+    anzeige: "Europäische Hornisse"
+    wissenschaft: "Vespa crabro"
+    max_bilder: 600
+    alarm: false
+
+  - name: wespe
+    anzeige: "Wespe"
+    wissenschaft: "Vespula"          # Gattung: Gemeine + Deutsche Wespe u. a.
+    max_bilder: 400
+    alarm: false
+
+  - name: honigbiene
+    anzeige: "Honigbiene"
+    wissenschaft: "Apis mellifera"
+    max_bilder: 400
+    alarm: false
+
+# Zusätzliche "Störbilder" OHNE eigene Klasse: Tiere, die leicht verwechselt
+# werden. Sie werden NICHT gelabelt (bleiben leer = Hintergrund) und helfen
+# dem Modell, Fehlalarme zu vermeiden. Gut sind ca. 10 % des Datensatzes.
+stoerbilder:
+  - wissenschaft: "Volucella zonaria"    # Hornissenschwebfliege
+    max_bilder: 100
+  - wissenschaft: "Bombus"               # Hummeln
+    max_bilder: 100
+  - wissenschaft: "Megascolia maculata"  # Dolchwespe
+    max_bilder: 50
+
+# Nur Bilder mit diesen (freien) Lizenzen werden geladen.
+# cc0 = gemeinfrei, cc-by = Namensnennung, cc-by-sa = Namensnennung + Weitergabe
+# unter gleichen Bedingungen. "nc"-Lizenzen (nicht kommerziell) sind für ein
+# Schulprojekt in Ordnung, wir nehmen sie mit dazu.
+lizenzen: ["cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa"]
+
+# Bildgröße für das Training und das Hailo-Modell (Pixel, quadratisch).
+bildgroesse: 640

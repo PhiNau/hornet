@@ -1,0 +1,17 @@
+# Vorlage für den Autostart-Dienst. install_pi.sh --dienst ersetzt
+# __PROJEKT__, __BENUTZER__ und __OPTIONEN__ und kopiert die Datei nach /etc/systemd/system/.
+[Unit]
+Description=Hornissen-Erkennung mit Hailo-8
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__BENUTZER__
+WorkingDirectory=__PROJEKT__
+ExecStart=/usr/bin/python3 __PROJEKT__/schritt5_raspberry_pi/erkennen.py --web __OPTIONEN__
+Restart=on-failure
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

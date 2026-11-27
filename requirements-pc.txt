@@ -1,0 +1,9 @@
+# Pakete für die Schritte 1–4 auf dem PC
+#   pip install -r requirements-pc.txt
+# Für das Training mit NVIDIA-Grafikkarte vorher PyTorch mit CUDA installieren:
+#   https://pytorch.org/get-started/locally/
+requests>=2.28
+pyyaml>=6.0
+ultralytics>=8.3,<9
+onnx>=1.14
+onnxslim

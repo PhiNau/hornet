@@ -1,0 +1,13 @@
+# Große oder entstehende Dateien nicht ins Repository
+.venv/
+.venv-label/
+daten/
+modelle/
+ergebnisse/
+aufnahmen/
+runs/
+*.pt
+*.onnx
+*.hef
+schritt4_hailo_kompilieren/hailo_downloads/
+__pycache__/

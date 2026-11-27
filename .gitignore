@@ -11,3 +11,4 @@ runs/
 *.hef
 schritt4_hailo_kompilieren/hailo_downloads/
 __pycache__/
+*.log

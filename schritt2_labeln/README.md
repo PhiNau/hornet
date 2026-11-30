@@ -39,13 +39,16 @@ Im **YOLO-Format** wird jeder Rahmen als eine Textzeile gespeichert:
 [Label Studio](https://labelstud.io) ist ein kostenloses Programm, das im Browser läuft. Es bringt viele eigene Pakete mit, deshalb bekommt es eine **eigene** virtuelle Umgebung:
 
 ```bash
-python -m venv .venv-label
-# Windows:  .venv-label\Scripts\activate
-# Linux:    source .venv-label/bin/activate
+# Windows (Python 3.12 verwenden, siehe Hinweis unten):
+py -3.12 -m venv .venv-label
+.venv-label\Scripts\activate
+# Linux:
+python3 -m venv .venv-label
+source .venv-label/bin/activate
 pip install label-studio pyyaml
 ```
 
-> ⚠️ Label Studio läuft am zuverlässigsten mit **Python 3.11 oder 3.12**. Bricht `pip install label-studio` mit Fehlern ab, prüft `python --version` und legt die Umgebung unter Windows ggf. mit `py -3.12 -m venv .venv-label` an.
+> ⚠️ Label Studio braucht **Python 3.11 oder 3.12**. Mit neueren Versionen bricht `pip install label-studio` mit einem Fehler beim Bauen von *numpy* ab (`metadata-generation-failed`). Welche Versionen installiert sind, zeigt `py --list`. Fehlt 3.12, könnt ihr es zusätzlich von python.org installieren.
 >
 > Meldet Windows später *„Der Befehl label-studio … konnte nicht gefunden werden“*, ist `.venv-label` im aktuellen Fenster nicht aktiv (vor dem Prompt muss `(.venv-label)` stehen). Notlösung: `python -m label_studio.server start`.
 

@@ -25,8 +25,9 @@ Im **YOLO-Format** wird jeder Rahmen als eine Textzeile gespeichert:
 
 1. **Jedes** Insekt der Klassen bekommt einen Rahmen, auch wenn es halb verdeckt oder unscharf ist.
 2. Der Rahmen liegt **eng** am Tier an. Beine und Fühler gehören dazu, aber nicht übertrieben viel Hintergrund.
-3. Ist die Art nicht sicher erkennbar, Bild **überspringen** (Skip), nicht raten.
+3. Ist die Art nicht sicher erkennbar oder das Bild unbrauchbar: Bild **löschen** (siehe unten), nicht raten.
 4. Lieber weniger Bilder sauber als viele schlampig gelabelt. Fehler im Datensatz lernt das Modell mit!
+5. Fotos ganz ohne Insekt (z. B. nur Blüte) ohne Rahmen abschicken (**Submit**). Sie zeigen dem Modell, wo *keine* Hornisse ist.
 
 > 💡 Tipp: Ihr findet die Asiatische Hornisse an den **gelben Beinenden** („gelbe Socken“), dem fast **schwarzen Hinterleib** mit einem einzigen orangen Ring und der geringeren Größe. Die Europäische Hornisse hat einen überwiegend **gelben Hinterleib** und rotbraune Beine.
 
@@ -81,7 +82,11 @@ Das Skript erzeugt `schritt2_labeln/label_config.xml` und zeigt euch genau die B
 
 - Bild öffnen → Taste `1`, `2`, `3` … für die Klasse drücken → Rahmen aufziehen.
 - **Submit** (oder `Strg + Enter`) → nächstes Bild.
-- Unklare Bilder: **Skip**.
+- Unbrauchbare oder unklare Bilder **löschen**, und zwar beides:
+  1. in Label Studio anhaken → Aktionsmenü **Delete tasks**,
+  2. die Datei in `daten/rohbilder/<klasse>/` (sonst kommt sie beim nächsten *Sync Storage* zurück).
+- **Nicht „Skip“ benutzen:** Übersprungene Bilder können ohne Rahmen im Export landen und gelten dann als „kein Insekt“.
+- Tipp: Schrott schon vorher im Explorer (große Symbole) löschen, dann *Sync Storage*.
 
 ### 5. Exportieren
 

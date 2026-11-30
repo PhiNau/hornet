@@ -49,16 +49,21 @@ def main():
 
     # Startbefehl für Label Studio mit Zugriff auf lokale Dateien
     print("=" * 70)
-    print("So startet ihr Label Studio (in einem Terminal mit aktivierter Umgebung):\n")
+    print("So startet ihr Label Studio (im Projektordner, Label-Studio-Umgebung .venv-label):\n")
     if platform.system() == "Windows":
+        print(f'  .venv-label\\Scripts\\activate')
         print(f'  set LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true')
         print(f'  set LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT={DATEN}')
         print(f'  label-studio start\n')
         print("  (In PowerShell stattdessen:  $env:LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=\"true\"  usw.)")
     else:
+        print(f'  source .venv-label/bin/activate')
         print(f'  export LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true')
         print(f'  export LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT="{DATEN}"')
         print(f'  label-studio start')
+    print("\nFehlermeldung 'label-studio wurde nicht gefunden'? Dann ist .venv-label nicht aktiv")
+    print("oder Label Studio nicht installiert (pip install label-studio). Alternative:")
+    print("  python -m label_studio.server start")
     print("\nBeim Einbinden der Bilder (Settings > Cloud Storage > Add Source Storage > Local files)")
     print("gebt ihr als 'Absolute local path' z. B. ein:")
     for k in konfig["klassen"]:

@@ -45,6 +45,10 @@ python -m venv .venv-label
 pip install label-studio pyyaml
 ```
 
+> ⚠️ Label Studio läuft am zuverlässigsten mit **Python 3.11 oder 3.12**. Bricht `pip install label-studio` mit Fehlern ab, prüft `python --version` und legt die Umgebung unter Windows ggf. mit `py -3.12 -m venv .venv-label` an.
+>
+> Meldet Windows später *„Der Befehl label-studio … konnte nicht gefunden werden“*, ist `.venv-label` im aktuellen Fenster nicht aktiv (vor dem Prompt muss `(.venv-label)` stehen). Notlösung: `python -m label_studio.server start`.
+
 ### 2. Labeling-Oberfläche erzeugen und Label Studio starten
 
 ```bash

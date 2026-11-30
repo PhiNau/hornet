@@ -45,10 +45,12 @@ py -3.12 -m venv .venv-label
 # Linux:
 python3 -m venv .venv-label
 source .venv-label/bin/activate
-pip install label-studio pyyaml
+pip install label-studio "sentry-sdk<3" pyyaml
 ```
 
 > ⚠️ Label Studio braucht **Python 3.11 oder 3.12**. Mit neueren Versionen bricht `pip install label-studio` mit einem Fehler beim Bauen von *numpy* ab (`metadata-generation-failed`). Welche Versionen installiert sind, zeigt `py --list`. Fehlt 3.12, könnt ihr es zusätzlich von python.org installieren.
+>
+> `"sentry-sdk<3"` ist nötig, weil Label Studio sonst beim Start mit `TypeError: Unknown option 'send_default_pii'` abbricht (Stand November 2026).
 >
 > Meldet Windows später *„Der Befehl label-studio … konnte nicht gefunden werden“*, ist `.venv-label` im aktuellen Fenster nicht aktiv (vor dem Prompt muss `(.venv-label)` stehen). Notlösung: `python -m label_studio.server start`.
 

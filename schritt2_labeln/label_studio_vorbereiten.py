@@ -62,7 +62,7 @@ def main():
         print(f'  export LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT="{DATEN}"')
         print(f'  label-studio start')
     print("\nFehlermeldung 'label-studio wurde nicht gefunden'? Dann ist .venv-label nicht aktiv")
-    print("oder Label Studio nicht installiert (pip install label-studio). Alternative:")
+    print("oder Label Studio nicht installiert (pip install label-studio "sentry-sdk<3"). Alternative:")
     print("  python -m label_studio.server start")
     print("\nBeim Einbinden der Bilder (Settings > Cloud Storage > Add Source Storage > Local files)")
     print("gebt ihr als 'Absolute local path' z. B. ein:")

@@ -35,35 +35,36 @@ Im **YOLO-Format** wird jeder Rahmen als eine Textzeile gespeichert:
 
 ## Anleitung
 
-### 1. Label Studio installieren (einmalig)
+### 1. + 2. Label Studio starten
 
-[Label Studio](https://labelstud.io) ist ein kostenloses Programm, das im Browser läuft. Es bringt viele eigene Pakete mit, deshalb bekommt es eine **eigene** virtuelle Umgebung:
+[Label Studio](https://labelstud.io) ist ein kostenloses Programm, das im Browser läuft. Es braucht eigene Pakete in ganz bestimmten Versionen. Darum kümmert sich das Startskript:
 
-```bash
-# Windows (Python 3.12 verwenden, siehe Hinweis unten):
-py -3.12 -m venv .venv-label
-.venv-label\Scripts\activate
-# Linux:
-python3 -m venv .venv-label
-source .venv-label/bin/activate
-pip install label-studio "sentry-sdk<3" pyyaml
-```
+- **Windows:** Doppelklick auf `schritt2_labeln\label_studio_starten.bat`
+- **Linux / WSL:** `bash schritt2_labeln/label_studio_starten.sh`
 
-> ⚠️ Label Studio braucht **Python 3.11 oder 3.12**. Mit neueren Versionen bricht `pip install label-studio` mit einem Fehler beim Bauen von *numpy* ab (`metadata-generation-failed`). Welche Versionen installiert sind, zeigt `py --list`. Fehlt 3.12, könnt ihr es zusätzlich von python.org installieren.
->
-> `"sentry-sdk<3"` ist nötig, weil Label Studio sonst beim Start mit `TypeError: Unknown option 'send_default_pii'` abbricht (Stand November 2026).
->
-> Meldet Windows später *„Der Befehl label-studio … konnte nicht gefunden werden“*, ist `.venv-label` im aktuellen Fenster nicht aktiv (vor dem Prompt muss `(.venv-label)` stehen). Notlösung: `python -m label_studio.server start`.
+Voraussetzung: `einrichten.bat` bzw. `einrichten.sh` wurde einmal ausgeführt (siehe Schritt 1).
 
-### 2. Labeling-Oberfläche erzeugen und Label Studio starten
+Das Skript
+1. erzeugt aus `config/klassen.yaml` die Labeling-Oberfläche `schritt2_labeln/label_config.xml`,
+2. erlaubt Label Studio den Zugriff auf den Bilderordner `daten/`,
+3. startet Label Studio in einer festen Umgebung (Python 3.12, label-studio 1.23.2). Beim ersten Mal werden die Pakete geladen, das dauert etwas.
 
-```bash
-python schritt2_labeln/label_studio_vorbereiten.py
-```
+Danach im Browser `http://localhost:8080` öffnen. Beim ersten Start auf **Sign up** klicken und ein Konto anlegen (beliebige E-Mail-Adresse, bleibt nur auf eurem Rechner).
 
-Das Skript erzeugt `schritt2_labeln/label_config.xml` und zeigt euch genau die Befehle an, mit denen ihr Label Studio startet (inkl. Zugriff auf den Bilderordner). Danach öffnet sich der Browser unter `http://localhost:8080`. Beim ersten Start legt ihr ein Konto an (bleibt nur auf eurem Rechner).
+> 💡 **Gemeinsam labeln:** Auf *einem* Rechner `label_studio_starten.bat --host 0.0.0.0` (in der Eingabeaufforderung) starten. Die anderen öffnen im Browser `http://<IP-dieses-Rechners>:8080`, legen sich per *Sign up* ein eigenes Konto an und labeln im selben Projekt.
 
-> 💡 **Gemeinsam labeln:** Startet Label Studio auf *einem* Rechner mit `label-studio start --host 0.0.0.0`. Die anderen öffnen im Browser `http://<IP-dieses-Rechners>:8080`, legen sich ein eigenes Konto an und labeln im selben Projekt. Dann gibt es keine Doppelarbeit.
+<details>
+<summary>Alternative: Label Studio mit Docker</summary>
+
+Wenn Docker Desktop installiert ist: `cd schritt2_labeln` und `docker compose up`. Die Pfade beim Einbinden der Bilder lauten dann `/label-studio/files/rohbilder/<klasse>`. Siehe `docker-compose.yml`.
+</details>
+
+<details>
+<summary>Bekannte Probleme bei manueller Installation (ohne Startskript)</summary>
+
+- Label Studio braucht **Python 3.11 oder 3.12**. Mit neueren Versionen bricht `pip install label-studio` beim Bauen von *numpy* ab (`metadata-generation-failed`).
+- Mit **sentry-sdk 3** bricht der Start mit `TypeError: Unknown option 'send_default_pii'` ab. Lösung: `pip install "sentry-sdk<3"`.
+</details>
 
 ### 3. Projekt anlegen
 

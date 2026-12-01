@@ -12,3 +12,4 @@ runs/
 schritt4_hailo_kompilieren/hailo_downloads/
 __pycache__/
 *.log
+schritt2_labeln/label_config.xml

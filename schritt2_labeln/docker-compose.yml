@@ -1,0 +1,19 @@
+# Alternative zu label_studio_starten.bat: Label Studio im Docker-Container.
+# Voraussetzung: Docker Desktop (Windows) bzw. Docker (Linux).
+#
+#   cd schritt2_labeln
+#   docker compose up            -> http://localhost:8080
+#
+# In Label Studio bei "Cloud Storage > Local files" als Pfad angeben:
+#   /label-studio/files/rohbilder/asiatische_hornisse   (usw.)
+services:
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    ports:
+      - "8080:8080"
+    environment:
+      LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED: "true"
+      LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT: /label-studio/files
+    volumes:
+      - ../daten:/label-studio/files          # Bilder aus Schritt 1
+      - ../daten/label-studio:/label-studio/data   # Konten, Projekte, Labels

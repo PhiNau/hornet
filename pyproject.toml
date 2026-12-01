@@ -1,0 +1,18 @@
+[project]
+name = "hornissen-hailo"
+version = "1.0.0"
+description = "Hornissen-Erkennung mit Raspberry Pi 5 und Hailo-8 (Projektkurs)"
+readme = "README.md"
+# Python 3.12: stabil, von allen Paketen unterstützt. uv lädt sie automatisch.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "requests>=2.28",
+    "pyyaml>=6.0",
+    "ultralytics>=8.3,<9",
+    "onnx>=1.14",
+    "onnxslim",
+]
+
+[tool.uv]
+# Kein installierbares Paket, nur eine Umgebung für die Skripte
+package = false

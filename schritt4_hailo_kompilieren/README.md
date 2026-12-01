@@ -58,6 +58,8 @@ Neustart, dann „Ubuntu 22.04“ aus dem Startmenü öffnen und Benutzer anlege
 
 > Passt die Version nicht zusammen, meldet der Pi später beim Laden der `.hef` einen Versionsfehler. Dann entweder passend neu kompilieren oder HailoRT auf dem Pi aktualisieren.
 
+> 🐳 **Alternative mit Docker:** Hailo bietet in der Developer Zone auch die komplette **AI Software Suite als Docker-Image** an (inkl. Compiler und Model Zoo in passenden Versionen, Startskript `hailo_ai_sw_suite_docker_run.sh`). Wer Docker in WSL/Linux nutzt, kann damit 4.4 überspringen und `kompilieren.sh` im Container ausführen. Auch hier die Version passend zu **HailoRT 4.20** auf dem Pi wählen.
+
 ### 4.4 Compiler installieren (einmalig, in Ubuntu/WSL)
 
 ```bash

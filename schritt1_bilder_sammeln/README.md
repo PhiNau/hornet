@@ -26,19 +26,23 @@ Welche Arten geladen werden, steht in [`config/klassen.yaml`](../config/klassen.
 
 ### 1. Python-Umgebung einrichten (einmalig)
 
-Ihr braucht Python 3.10 oder neuer. Öffnet ein Terminal (Windows: „Eingabeaufforderung“ oder „PowerShell“) im Projektordner `hornissen-hailo`:
+Im Projektordner `hornissen-hailo`:
+
+- **Windows:** Doppelklick auf `einrichten.bat`
+- **Linux / WSL:** `bash einrichten.sh`
+
+Das Skript installiert das Werkzeug *uv*, das automatisch Python 3.12 und alle Pakete in genau den getesteten Versionen besorgt (das dauert beim ersten Mal einige Minuten).
+
+Danach in jedem neuen Terminal die Umgebung aktivieren:
 
 ```bash
-python -m venv .venv
 # Windows:
 .venv\Scripts\activate
-# Linux / macOS:
+# Linux / WSL:
 source .venv/bin/activate
-
-pip install -r requirements-pc.txt
 ```
 
-Vor dem Prompt steht jetzt `(.venv)`. Das bedeutet: Die virtuelle Umgebung ist aktiv. Bei jedem neuen Terminal müsst ihr sie wieder aktivieren.
+Vor dem Prompt steht jetzt `(hornissen-hailo)` bzw. `(.venv)`. Das bedeutet: Die virtuelle Umgebung ist aktiv.
 
 ### 2. Testlauf
 

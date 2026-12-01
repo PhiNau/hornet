@@ -39,17 +39,22 @@ Die Asiatische Hornisse breitet sich seit 2004 von Frankreich aus in Europa aus 
 
 ## Schnellstart (PC)
 
+Alle Python-Pakete und die passende Python-Version (3.12) werden vom Werkzeug **[uv](https://docs.astral.sh/uv/)** in **festen Versionen** eingerichtet (Datei `uv.lock`). Administratorrechte sind nicht nötig, und eine vorhandene Python-Installation stört nicht.
+
 ```bash
 git clone https://github.com/PhiNau/hornet.git hornissen-hailo
 cd hornissen-hailo
-python -m venv .venv
-.venv\Scripts\activate            # Windows   (Linux/macOS: source .venv/bin/activate)
-pip install -r requirements-pc.txt
-
-python schritt1_bilder_sammeln/bilder_laden.py --test
 ```
 
-Danach den READMEs der einzelnen Schritte folgen.
+| | Windows | Linux / WSL / macOS |
+|---|---|---|
+| **Einmalig einrichten** | Doppelklick auf `einrichten.bat` | `bash einrichten.sh` |
+| **Umgebung aktivieren** (jedes neue Terminal) | `.venv\Scripts\activate` | `source .venv/bin/activate` |
+| **Label Studio starten** (Schritt 2) | Doppelklick auf `schritt2_labeln\label_studio_starten.bat` | `bash schritt2_labeln/label_studio_starten.sh` |
+
+Danach z. B. `python schritt1_bilder_sammeln/bilder_laden.py --test` und den READMEs der einzelnen Schritte folgen.
+
+> Ohne uv geht es auch klassisch mit `pip install -r requirements-pc.txt` in einer eigenen Umgebung mit Python 3.12. Dann müsst ihr die Versionen aber selbst im Griff behalten.
 
 ## Ordnerstruktur
 

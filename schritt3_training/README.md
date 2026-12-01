@@ -40,7 +40,13 @@ Das Modell sieht ein Trainingsbild, rät die Rahmen, vergleicht mit euren Labels
 
 ## Weg B: Eigener PC mit NVIDIA-Grafikkarte
 
-Einmalig PyTorch mit CUDA installieren (passenden Befehl auf [pytorch.org](https://pytorch.org/get-started/locally/) auswählen), danach:
+`einrichten.bat` installiert unter Windows nur die CPU-Version von PyTorch. Für die Grafikkarte einmalig in der aktivierten Umgebung die CUDA-Version nachinstallieren:
+
+```bash
+uv pip install --reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu128
+```
+
+(Den passenden CUDA-Index zeigt [pytorch.org](https://pytorch.org/get-started/locally/). Achtung: Ein erneutes `einrichten.bat` stellt wieder auf die CPU-Version zurück.) Danach:
 
 ```bash
 python schritt3_training/trainieren.py

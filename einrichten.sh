@@ -8,6 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export PATH="$HOME/.local/bin:$PATH"
+export UV_PYTHON_PREFERENCE=system
 
 if ! command -v uv >/dev/null; then
   echo ">> Installiere uv ..."

@@ -7,6 +7,11 @@ REM =====================================================================
 setlocal
 cd /d "%~dp0"
 set "PATH=%USERPROFILE%\.local\bin;%PATH%"
+REM Bereits installiertes Python 3.12 bevorzugen, sonst eines herunterladen.
+REM Heruntergeladene Python-Versionen landen im Projektordner (umgeht Probleme
+REM mit umgeleiteten Benutzerprofilen auf Schul-PCs).
+set UV_PYTHON_PREFERENCE=system
+set "UV_PYTHON_INSTALL_DIR=%~dp0.uv-python"
 
 where uv >nul 2>nul
 if errorlevel 1 (

@@ -5,6 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.local/bin:$PATH"
+export UV_PYTHON_PREFERENCE=system
 command -v uv >/dev/null || { echo "uv fehlt. Bitte zuerst: bash einrichten.sh"; exit 1; }
 
 uv run --no-project --python 3.12 --with pyyaml python schritt2_labeln/label_studio_vorbereiten.py

@@ -30,6 +30,16 @@ if ! ls "$DOWNLOADS"/hailo_dataflow_compiler-*.whl >/dev/null 2>&1; then
   echo "        Bitte zuerst von https://hailo.ai/developer-zone/ herunterladen."
   exit 1
 fi
+# Nur die 3er-Reihe des Compilers unterstützt den Hailo-8.
+# Die 5er-Reihe ist ausschließlich für Hailo-10/-15 gedacht.
+DFC_WHL=$(ls "$DOWNLOADS"/hailo_dataflow_compiler-*.whl | head -1)
+DFC_VERSION=$(basename "$DFC_WHL" | sed -E 's/hailo_dataflow_compiler-([0-9]+)\..*/\1/')
+if [[ "$DFC_VERSION" != "3" ]]; then
+  echo "FEHLER: $(basename "$DFC_WHL") ist kein Compiler für den Hailo-8."
+  echo "        Benötigt wird der Dataflow Compiler 3.x (z. B. 3.30.0 aus der AI Software Suite 2025-01,"
+  echo "        passend zu HailoRT 4.20). Die Versionen 5.x unterstützen nur Hailo-10/-15."
+  exit 1
+fi
 if ! ls "$DOWNLOADS"/hailo_model_zoo-*.whl >/dev/null 2>&1; then
   echo "FEHLER: Keine hailo_model_zoo-*.whl in $DOWNLOADS gefunden."
   exit 1

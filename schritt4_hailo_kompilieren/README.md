@@ -56,6 +56,8 @@ Neustart, dann „Ubuntu 22.04“ aus dem Startmenü öffnen und Benutzer anlege
    - **Model Zoo** – Python-Paket `hailo_model_zoo-….whl`
 4. Beide Dateien in den Ordner `schritt4_hailo_kompilieren/hailo_downloads/` legen.
 
+> ⚠️ **Für den Hailo-8 nur den Dataflow Compiler 3.x verwenden!** Die neueren Versionen 5.x unterstützen ausschließlich Hailo-10 und Hailo-15 (Fehler: `--hw-arch: invalid choice: 'hailo8'`). Zu HailoRT 4.20 passen **DFC 3.30.0** und **Model Zoo 2.14.0** (AI Software Suite 2025-01). In der Developer Zone ggf. nach „Hailo-8“ bzw. „Archive“ filtern.
+
 > Passt die Version nicht zusammen, meldet der Pi später beim Laden der `.hef` einen Versionsfehler. Dann entweder passend neu kompilieren oder HailoRT auf dem Pi aktualisieren.
 
 > 🐳 **Alternative mit Docker:** Hailo bietet in der Developer Zone auch die komplette **AI Software Suite als Docker-Image** an (inkl. Compiler und Model Zoo in passenden Versionen, Startskript `hailo_ai_sw_suite_docker_run.sh`). Wer Docker in WSL/Linux nutzt, kann damit 4.4 überspringen und `kompilieren.sh` im Container ausführen. Auch hier die Version passend zu **HailoRT 4.20** auf dem Pi wählen.

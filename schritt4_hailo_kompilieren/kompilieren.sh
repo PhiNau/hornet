@@ -34,6 +34,20 @@ command -v hailomz >/dev/null || { echo "FEHLER: hailomz nicht gefunden. Umgebun
 KLASSEN=$(python3 -c "import yaml;print(len(yaml.safe_load(open('$PROJEKT/config/klassen.yaml',encoding='utf-8'))['klassen']))")
 echo ">> Modell: $ARCH   Klassen: $KLASSEN   Zielchip: hailo8"
 
+# Manche Model-Zoo-Pakete (pip) enthalten die NMS-Konfiguration nicht.
+# Dann holen wir die passende Datei aus dem offiziellen GitHub-Repo von Hailo.
+HMZ_DIR=$(python3 -c "import hailo_model_zoo, os; print(os.path.dirname(hailo_model_zoo.__file__))")
+NMS_DIR="$HMZ_DIR/cfg/postprocess_config"
+NMS_DATEI="$NMS_DIR/${ARCH}_nms_config.json"
+if [[ ! -f "$NMS_DATEI" ]]; then
+  HMZ_VERSION=$(python3 -c "import importlib.metadata as m; v=m.version('hailo_model_zoo').split('.'); print(f'v{v[0]}.{v[1]}')")
+  echo ">> $(basename "$NMS_DATEI") fehlt im Model Zoo, lade sie für $HMZ_VERSION von GitHub ..."
+  mkdir -p "$NMS_DIR"
+  curl -fsSL -o "$NMS_DATEI" \
+    "https://raw.githubusercontent.com/hailo-ai/hailo_model_zoo/$HMZ_VERSION/hailo_model_zoo/cfg/postprocess_config/${ARCH}_nms_config.json" \
+    || { echo "FEHLER: Download fehlgeschlagen. Siehe README Schritt 4 (Häufige Probleme)."; exit 1; }
+fi
+
 ARBEIT="$MODELLE/hailo_arbeitsordner"
 mkdir -p "$ARBEIT"
 cd "$ARBEIT"

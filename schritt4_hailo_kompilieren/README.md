@@ -86,6 +86,7 @@ Ergebnis: **`modelle/hornissen.hef`** 🎉
 |---|---|
 | `hailomz: command not found` | Umgebung aktivieren: `source ~/hailo_dfc_venv/bin/activate` |
 | Fehler beim Parsen / „end node not found“ | Modell wurde nicht mit YOLOv8 trainiert oder nicht mit `opset=11` exportiert. Schritt 4.1 wiederholen. |
+| `FileNotFoundError: … postprocess_config/yolov8s_nms_config.json` | Dem Model-Zoo-Paket fehlt eine Konfigurationsdatei. `kompilieren.sh` lädt sie inzwischen automatisch nach; sonst von github.com/hailo-ai/hailo_model_zoo (Tag passend zur Model-Zoo-Version, Ordner `hailo_model_zoo/cfg/postprocess_config/`) in denselben Ordner im venv kopieren. |
 | Prozess wird abgebrochen („Killed“) | Zu wenig RAM. In WSL mehr Speicher zuweisen (Datei `%UserProfile%\.wslconfig`, `memory=16GB`) |
 
 ---

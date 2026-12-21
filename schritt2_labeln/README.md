@@ -111,7 +111,24 @@ Das Skript fügt alle Exporte zusammen, teilt die Bilder auf in
 
 und zeigt eine Statistik. Ergebnis: Ordner `daten/datensatz/` mit `data.yaml` und `QUELLEN.md` (Bildnachweise für eure Dokumentation).
 
-### 7. Kontrollfragen
+### 7. Optional: Künstliche Fernaufnahmen erzeugen
+
+Die iNaturalist-Fotos sind fast alle Nahaufnahmen. Am Bienenstock ist eine Hornisse im Kamerabild aber nur 20 bis 100 Pixel groß, und solche „kleinen“ Hornissen hat das Modell nie gesehen. Das Skript `fernaufnahmen_erzeugen.py` schneidet eure gelabelten Insekten aus, verkleinert sie und setzt sie auf Fotos von eurem Kamerastandort. Die Rahmen werden automatisch umgerechnet, ihr müsst nichts neu labeln.
+
+1. Mit der echten Kamera **20–50 Fotos vom Standort ohne Insekten** machen (verschiedene Tageszeiten und Lichtverhältnisse) und in `daten/hintergruende/` legen.
+2. Nach Schritt 6 ausführen:
+   ```bash
+   python schritt2_labeln/fernaufnahmen_erzeugen.py
+   ```
+   Optionen: `--pro-bild 2` (zwei Fernaufnahmen pro Bild), `--min-groesse 15 --max-groesse 80` (Insektenlänge in Pixeln bei 1280 px Bildbreite, am besten an eurer echten Kamera ausmessen).
+3. **Kontrollbilder ansehen** in `ergebnisse/fernaufnahmen_beispiele/`: Sitzen die roten Rahmen richtig? Wirken die Insekten glaubwürdig?
+4. Danach weitertrainieren (Schritt 3, Option `--weiter`).
+
+Die künstlichen Bilder heißen `fern_…` und kommen nur in `train` und `val`. Die Testbilder bleiben unverändert, damit ihr ehrlich vergleichen könnt. Achtung: `datensatz_erstellen.py` löscht beim nächsten Aufruf den Datensatz, danach dieses Skript erneut ausführen.
+
+> 💡 Gutes Experiment für die Dokumentation: Modell vorher und nachher an **echten Fotos vom Standort** vergleichen, z. B. mit `testen.py --quelle ordner/`.
+
+### 8. Kontrollfragen
 
 - Warum darf das Modell die Testbilder während des Trainings nie sehen?
 - Warum mischen wir Bilder **ohne** Hornisse (Störbilder, Hummeln, Hornissenschwebfliegen) in den Datensatz?

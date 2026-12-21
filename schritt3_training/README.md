@@ -56,6 +56,22 @@ Bei der Fehlermeldung `CUDA out of memory`: `--batch 8` oder `--batch 4` verwend
 
 ---
 
+## Weitertrainieren (z. B. nach dem Hinzufügen von Fernaufnahmen)
+
+Statt bei null anzufangen, trainiert ihr euer vorhandenes Modell weiter. Es kennt die Insekten schon und lernt nur dazu, deshalb reichen weniger Epochen:
+
+```bash
+python schritt3_training/trainieren.py --weiter --epochen 40
+```
+
+Das alte Modell wird vorher als `modelle/hornissen_best_vorher.pt` gesichert, so könnt ihr vergleichen.
+
+**In Colab:** zusätzlich `hornissen_best.pt` hochladen (Ordnersymbol links → Hochladen) und in Zelle 4 `MODELL = "/content/hornissen_best"` sowie `EPOCHEN = 40` setzen.
+
+Danach wie gewohnt ONNX-Export und Kompilieren (Schritt 4) und die neue `.hef` auf den Pi kopieren.
+
+---
+
 ## Modell testen
 
 ```bash

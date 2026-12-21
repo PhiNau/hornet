@@ -16,6 +16,7 @@ Das nennt man Transfer-Lernen (engl. transfer learning).
 Beispiele:
     python schritt3_training/trainieren.py                     # Standard: yolov8s, 100 Epochen
     python schritt3_training/trainieren.py --modell yolov8n --epochen 50 --batch 8
+    python schritt3_training/trainieren.py --weiter --epochen 40   # eigenes Modell weitertrainieren
 """
 
 import argparse
@@ -38,6 +39,9 @@ def main():
     parser.add_argument("--batch", type=int, default=16,
                         help="Bilder pro Lernschritt. Bei 'out of memory' kleiner wählen (8 oder 4)")
     parser.add_argument("--bildgroesse", type=int, default=640)
+    parser.add_argument("--weiter", action="store_true",
+                        help="Vom eigenen Modell modelle/hornissen_best.pt aus weitertrainieren "
+                             "(z. B. nach dem Hinzufügen von Fernaufnahmen)")
     parser.add_argument("--name", default="hornissen", help="Name des Trainingslaufs")
     parser.add_argument("--daten", default=str(DATENSATZ), help="Pfad zur data.yaml")
     args = parser.parse_args()
@@ -46,7 +50,7 @@ def main():
         import torch
         from ultralytics import YOLO
     except ImportError:
-        sys.exit("Fehlende Pakete! Bitte zuerst ausführen:  pip install -r requirements-pc.txt")
+        sys.exit("Fehlende Pakete! Bitte zuerst ausführen:  einrichten.bat bzw. einrichten.sh")
 
     if not Path(args.daten).exists():
         sys.exit(f"{args.daten} fehlt. Habt ihr Schritt 2 (datensatz_erstellen.py) ausgeführt?")
@@ -59,8 +63,18 @@ def main():
         print("WARNUNG: Keine NVIDIA-Grafikkarte gefunden. Das Training läuft auf dem Prozessor")
         print("         und kann viele Stunden bis Tage dauern. Tipp: Google Colab benutzen!")
 
-    # Vortrainiertes Modell laden (wird beim ersten Mal automatisch heruntergeladen)
-    modell = YOLO(f"{args.modell}.pt")
+    if args.weiter:
+        # Feintuning: Das eigene Modell kennt die Insekten schon und lernt nur dazu.
+        start = MODELLE / "hornissen_best.pt"
+        if not start.exists():
+            sys.exit(f"{start} fehlt. Für --weiter muss schon einmal trainiert worden sein.")
+        sicherung = MODELLE / "hornissen_best_vorher.pt"
+        shutil.copy2(start, sicherung)
+        print(f"Starte vom eigenen Modell {start.name} (Sicherung: {sicherung.name})")
+        modell = YOLO(str(start))
+    else:
+        # Vortrainiertes Modell laden (wird beim ersten Mal automatisch heruntergeladen)
+        modell = YOLO(f"{args.modell}.pt")
 
     modell.train(
         data=args.daten,
